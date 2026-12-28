@@ -4,7 +4,7 @@ Draw your home in 3D, place your racks and furniture, and record where everythin
 
 ![Searching for an item lights up its compartment in the 3D plan](docs/find-an-item.png)
 
-Works on a computer and on a phone, in English and German. No account, no server and no build step.
+Works on a computer and on a phone, in English, German and Chinese (Simplified). No account, no server and no build step.
 
 ## What it does
 
@@ -13,7 +13,9 @@ Works on a computer and on a phone, in English and German. No account, no server
 - **Layout check:** warns when furniture overlaps, stands in front of a door, faces the wall or has too little space in front of it.
 - **Exact places:** room, rack, row, column, corner, and "inside the blue box".
 - **Photos:** take one with the phone camera or choose several at once.
-- **Backup:** download everything, including photos, and restore it on another device. The item list also downloads as CSV.
+- **Backup:** download everything, including photos, and restore it on another device. The app reminds you when the last backup is old. The item list also downloads as CSV.
+- **Install as an app:** add it to your phone or desktop. It also opens without a connection.
+- **Google Drive sync (optional):** the same plan on every device, through your own Drive. The owner of the website has to [switch it on](docs/google-drive.md) first.
 
 ## Use it
 
@@ -23,9 +25,9 @@ Works on a computer and on a phone, in English and German. No account, no server
 
 ## Where your data is kept
 
-Everything you record stays in **your own browser**. It is not sent anywhere, and other visitors of the same page cannot see it. Fonts and libraries are included, so the page contacts no other service.
+Everything you record stays in **your own browser**. Other visitors of the same page cannot see it. Fonts and libraries are included, so the page contacts no other service, unless you use Google Drive sync. Then your browser sends the data directly to a hidden folder in your own Drive. See [privacy](privacy.html).
 
-- Each browser and device has its own separate data. There is no automatic sync. Use **Download backup** and **Restore backup** to move it. Restoring replaces what is on that device.
+- Each browser and device has its own separate data. Without Google Drive sync, use **Download backup** and **Restore backup** to move it. Restoring replaces what is on that device.
 - Clearing the browser's site data deletes your inventory, so download a backup regularly.
 - A backup contains your home plan and photos. Do not upload it to a public repository.
 
@@ -33,7 +35,7 @@ Everything you record stays in **your own browser**. It is not sent anywhere, an
 
 1. Copy `lang/de.js`, for example to `lang/fr.js`, and change `LANGS.de` and the name at the top.
 2. Translate the text on the right side of each line. Keep the words in `{braces}`.
-3. Add `<script src="lang/fr.js"></script>` below the German one in `index.html`.
+3. Add `<script src="lang/fr.js"></script>` below the others in `index.html`, and add the file to the list in `sw.js`.
 4. Run `node tests/check-translations.js`. It lists anything that is still missing.
 
 ## Files
@@ -46,6 +48,8 @@ Everything you record stays in **your own browser**. It is not sent anywhere, an
 | `js/scene.js` | 3D plan and dragging |
 | `js/pages.js`, `js/actions.js` | Screens, saving, backup |
 | `js/i18n.js`, `lang/` | Languages |
+| `js/sync.js`, `config.js` | Google Drive sync, backup reminder, installing |
+| `sw.js`, `manifest.webmanifest` | Installing and offline use |
 | `lib/local-store.js` | Saves to the browser (IndexedDB) |
 
 ## Thanks

@@ -75,7 +75,25 @@ LANGS.de = {
     'Edit room': 'Raum bearbeiten', 'Outside any room': 'Außerhalb der Räume', 'Fixed': 'Fixiert', 'Finished': 'Fertig', 'Not started': 'Nicht begonnen',
     'Floors': 'Etagen', 'Floor': 'Etage', 'Floor {n}': 'Etage {n}', 'Floor name': 'Name der Etage', 'Ground floor': 'Erdgeschoss', 'Floor added': 'Etage hinzugefügt', 'Floor removed': 'Etage entfernt', 'Add a floor': 'Etage hinzufügen', 'Only an empty floor can be removed': 'Nur eine leere Etage kann entfernt werden',
     'Undo last change': 'Letzte Änderung zurücknehmen', 'Choose another layout': 'Anderen Grundriss wählen', 'Download list (CSV)': 'Liste laden (CSV)', 'Download backup': 'Sicherung speichern', 'Restore backup': 'Sicherung laden',
-    'Backup and settings': 'Sicherung und Einstellungen', 'Your home is saved only in this browser. Download a backup now and then.': 'Deine Wohnung ist nur in diesem Browser gespeichert. Speichere ab und zu eine Sicherung.',
+    'Backup and settings': 'Sicherung und Einstellungen', 'Your home is saved only in this browser.': 'Deine Wohnung ist nur in diesem Browser gespeichert.',
+
+    // Backup reminder and installing
+    'Last backup: {date}': 'Letzte Sicherung: {date}', 'No backup yet.': 'Noch keine Sicherung.', 'Time for a backup': 'Zeit für eine Sicherung', 'Later': 'Später', 'Install as an app': 'Als App installieren',
+    'To install on iPhone or iPad: tap Share, then Add to Home Screen. The installed app starts empty, so download a backup first and restore it there.': 'Auf iPhone oder iPad installieren: Teilen antippen, dann „Zum Home-Bildschirm“. Die installierte App startet leer. Speichere vorher eine Sicherung und lade sie dort.',
+
+    // Google Drive
+    'Everything stays in this browser, unless you connect your own Google Drive.': 'Alles bleibt in diesem Browser, außer du verbindest dein eigenes Google Drive.',
+    'Get my plan from Google Drive': 'Meinen Plan aus Google Drive holen', 'Sync with Google Drive': 'Mit Google Drive synchronisieren', 'Connect Google Drive': 'Google Drive verbinden', 'Sync now': 'Jetzt synchronisieren', 'Disconnect this device': 'Dieses Gerät trennen', 'Privacy': 'Datenschutz',
+    'See the same plan and photos on your phone and computer. Connect each device to the same Google account.': 'Sieh denselben Plan und dieselben Fotos auf Handy und Computer. Verbinde jedes Gerät mit demselben Google-Konto.',
+    'Your data goes only to a hidden folder in your own Google Drive. This app cannot see your other files.': 'Deine Daten kommen nur in einen versteckten Ordner in deinem eigenen Google Drive. Deine anderen Dateien kann diese App nicht sehen.',
+    'Changes sync by themselves while the app is open. Google asks for a new tap after about an hour.': 'Solange die App offen ist, wird automatisch synchronisiert. Nach etwa einer Stunde verlangt Google ein erneutes Antippen.',
+    'Syncing…': 'Wird synchronisiert…', 'Tap to continue syncing.': 'Zum Weitersynchronisieren antippen.', 'Last synced: {time}': 'Zuletzt synchronisiert: {time}', 'Google Drive sync is paused.': 'Google-Drive-Abgleich pausiert.',
+    'Connected. Your plan is now in your Google Drive.': 'Verbunden. Dein Plan liegt jetzt in deinem Google Drive.', 'Ready. Tap once more.': 'Bereit. Bitte noch einmal antippen.',
+    'There is already a different plan in your Google Drive. Which one do you want to keep?': 'In deinem Google Drive liegt schon ein anderer Plan. Welchen möchtest du behalten?',
+    'Keep the plan from Google Drive': 'Plan aus Google Drive behalten', 'The plan on this device is replaced. A backup of it is downloaded first.': 'Der Plan auf diesem Gerät wird ersetzt. Vorher wird eine Sicherung gespeichert.',
+    'Keep the plan on this device': 'Plan auf diesem Gerät behalten', 'The plan in Google Drive is deleted. This cannot be undone.': 'Der Plan in Google Drive wird gelöscht. Das lässt sich nicht rückgängig machen.',
+    'Google Drive access was not allowed.': 'Der Zugriff auf Google Drive wurde nicht erlaubt.', 'The browser blocked the Google window. Allow pop-ups and try again.': 'Der Browser hat das Google-Fenster blockiert. Erlaube Pop-ups und versuche es erneut.',
+    'Google cannot be reached. Check your connection.': 'Google ist nicht erreichbar. Prüfe deine Verbindung.', 'Your Google Drive is full.': 'Dein Google Drive ist voll.', 'Google Drive did not accept the sync. Try again later.': 'Google Drive hat den Abgleich nicht angenommen. Versuche es später noch einmal.',
 
     // Editing
     'Edit {what}': '{what} bearbeiten', 'This room is no longer here.': 'Dieser Raum ist nicht mehr da.', 'This is no longer here.': 'Das ist nicht mehr da.', 'This room is fixed. Unfix it to move or resize it.': 'Dieser Raum ist fixiert. Zum Ändern zuerst lösen.',

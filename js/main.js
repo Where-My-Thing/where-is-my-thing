@@ -64,6 +64,7 @@ const subscribe = () => {
           drawFloors();
           render();
           draw();
+          startSync();
         } else if (loaded) changed();
       },
       e => {

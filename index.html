@@ -8,6 +8,8 @@
 <meta name="theme-color" content="#2a57cf">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 </head>
 <body data-ro>
 <main id="panel"><p class="soft" data-t="Loading your home…">Loading your home…</p></main>
@@ -31,11 +33,13 @@
 <input type="file" id="pick" accept="image/*" multiple aria-label="Choose photos" data-t-label="Choose photos" tabindex="-1">
 <input type="file" id="restore" accept="application/json,.json" aria-label="Choose a backup file" data-t-label="Choose a backup file" tabindex="-1">
 
+<script src="config.js"></script>
 <script src="lib/local-store.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
 <script src="js/i18n.js"></script>
 <script src="lang/de.js"></script>
+<script src="lang/zh.js"></script>
 <script src="js/data.js"></script>
 <script src="js/store.js"></script>
 <script src="js/places.js"></script>
@@ -44,6 +48,7 @@
 <script src="js/guide.js"></script>
 <script src="js/pages.js"></script>
 <script src="js/actions.js"></script>
+<script src="js/sync.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

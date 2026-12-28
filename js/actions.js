@@ -281,7 +281,8 @@ const exportJson = async () => {
     try {
       out.photos[id] = await toText(blobs.get(id)?.blob || (await (await fetch(blobUrl(id))).blob()));
     } catch (e) {}
-  saveFile('where-is-my-thing-backup.json', new Blob([JSON.stringify(out)], { type: 'application/json' }));
+  await saveFile('where-is-my-thing-backup.json', new Blob([JSON.stringify(out)], { type: 'application/json' }));
+  remember.set('backup', Date.now());
 };
 const restore = async file => {
   let d;

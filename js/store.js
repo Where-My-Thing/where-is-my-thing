@@ -28,7 +28,7 @@ const blobUrl = id => (window.localPhotos ? window.localPhotos.get(id) || '' : '
 /* ---------- state ---------- */
 const S = { rooms: new Map(), racks: new Map(), items: new Map(), home: new Map() };
 const P = { rooms: new Map(), racks: new Map(), items: new Map() }; // preview layout before anything is saved
-let layoutName = tr('One bedroom'),
+let layoutName = 'One bedroom',
   loaded = false,
   offline = false,
   problem = '';

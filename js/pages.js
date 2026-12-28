@@ -55,9 +55,17 @@ const drawFloors = () => {
 const render = () => {
   const shown = ro && EDITS.includes(view.name) ? 'find' : view.name;
   document.body.dataset.view = shown;
-  const tab = { find: 'find', item: 'find', rack: 'find', form: 'form', plan: 'plan', room: 'plan', rackedit: 'plan', checks: 'plan' }[
-    shown
-  ];
+  const tab = {
+    find: 'find',
+    item: 'find',
+    rack: 'find',
+    form: 'form',
+    plan: 'plan',
+    room: 'plan',
+    rackedit: 'plan',
+    checks: 'plan',
+    drive: 'plan',
+  }[shown];
   for (const t of ['find', 'form', 'plan'])
     t === tab ? $('t-' + t).setAttribute('aria-current', 'page') : $('t-' + t).removeAttribute('aria-current');
   const chosen = view.name === 'room' ? S.rooms.get(view.id) : view.name === 'rackedit' ? S.racks.get(view.id) : null;
@@ -79,7 +87,7 @@ const render = () => {
   $('hint').firstElementChild.textContent = hint;
   if (!loaded) return;
   let f = PAGES[shown];
-  if (isNew() && shown !== 'form') f = PAGES.welcome;
+  if (isNew() && shown !== 'form' && shown !== 'drive') f = PAGES.welcome;
   panel.replaceChildren(
     ...[f(), ro && asked && !isNew() && h('p', { class: 'soft' }, tr('View only. Only the owner can change this home.'))]
       .flat(3)
@@ -534,6 +542,7 @@ const checkCard = () => {
 };
 
 const PAGES = {
+  drive: () => drivePage(),
   checks: () => {
     const l = openProblems(),
       known = new Set(layoutProblems(S).map(p => p.key)),
@@ -643,7 +652,18 @@ const PAGES = {
             choosing
               ? h('button', { onclick: () => go({ name: 'plan' }) }, tr('Keep my current plan'))
               : h('button', { class: 'link', onclick: () => $('restore').click() }, tr('Restore a backup')),
-            window.localPhotos && !choosing && h('p', { class: 'soft' }, tr('Everything stays in this browser. Nothing is sent anywhere.')),
+            canSync() &&
+              !choosing &&
+              h('button', { class: 'link', id: 'from-drive', onclick: () => go({ name: 'drive' }) }, tr('Get my plan from Google Drive')),
+            window.localPhotos &&
+              !choosing &&
+              h(
+                'p',
+                { class: 'soft' },
+                canSync()
+                  ? tr('Everything stays in this browser, unless you connect your own Google Drive.')
+                  : tr('Everything stays in this browser. Nothing is sent anywhere.'),
+              ),
             languagePicker(),
           ],
   find: () => {
@@ -672,7 +692,7 @@ const PAGES = {
       },
     });
     queueMicrotask(results);
-    return [brand(), inp, h('div', { class: 'chips', id: 'chips' }), h('div', { class: 'stack', id: 'results' })];
+    return [brand(), inp, backupReminder(), h('div', { class: 'chips', id: 'chips' }), h('div', { class: 'stack', id: 'results' })];
   },
   item: () => {
     const i = S.items.get(view.id);
@@ -974,7 +994,11 @@ const PAGES = {
         ),
       ),
       h('h2', null, tr('Backup and settings')),
-      window.localPhotos && h('p', { class: 'soft' }, tr('Your home is saved only in this browser. Download a backup now and then.')),
+      window.localPhotos &&
+        h('p', { class: 'soft' }, (syncLinked() ? '' : tr('Your home is saved only in this browser.') + ' ') + backupText()),
+      canSync() && h('button', { id: 'drive', onclick: () => go({ name: 'drive' }) }, tr('Sync with Google Drive')),
+      canSync() && syncLinked() && h('p', { class: 'soft' }, syncStatus()),
+      installPart(),
       h(
         'div',
         { class: 'row' },
