@@ -1,5 +1,9 @@
 # Where Is My Thing?
 
+**[Open the app](https://yoyoweber.github.io/where-is-my-thing/)**. It is the same address on phone and computer. To open it on your phone, scan this code with the camera:
+
+<img src="docs/qr-code.png" alt="QR code for yoyoweber.github.io/where-is-my-thing" width="160">
+
 Draw your home in 3D, place your racks and furniture, and record where everything is. Search for "drill" and the right compartment lights up.
 
 ![Searching for an item lights up its compartment in the 3D plan](docs/find-an-item.png)
