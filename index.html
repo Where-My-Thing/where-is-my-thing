@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Where Is My Thing?</title>
+<meta name="description" content="Draw your home in 3D, place your racks and furniture, and record where everything is.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a57cf">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-ro>
+<main id="panel"><p class="soft" data-t="Loading your home…">Loading your home…</p></main>
+<section id="stage" aria-label="3D plan of the home" data-t-label="3D plan of the home">
+  <div id="labels" aria-hidden="true"></div>
+  <div class="over" id="floors"></div>
+  <div class="over" id="views">
+    <button id="v3" aria-pressed="true">3D</button><button id="v2" aria-pressed="false" data-t="Top">Top</button>
+    <button id="walls" aria-pressed="false" data-t="Walls">Walls</button><button id="fit" data-t="Fit">Fit</button><button id="grow" aria-pressed="false" data-t="Bigger">Bigger</button>
+  </div>
+  <div id="plate" aria-hidden="true" hidden></div>
+  <div id="hint" hidden><span></span></div>
+</section>
+<nav id="tabs">
+  <button id="t-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span data-t="Find">Find</span></button>
+  <button id="t-form" class="ed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="Add">Add</span></button>
+  <button id="t-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4v7M4 14h9M17 14h3"/></svg><span data-t="Plan">Plan</span></button>
+</nav>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="cam" accept="image/*" capture="environment" aria-label="Take a photo" data-t-label="Take a photo" tabindex="-1">
+<input type="file" id="pick" accept="image/*" multiple aria-label="Choose photos" data-t-label="Choose photos" tabindex="-1">
+<input type="file" id="restore" accept="application/json,.json" aria-label="Choose a backup file" data-t-label="Choose a backup file" tabindex="-1">
+
+<script src="lib/local-store.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="js/i18n.js"></script>
+<script src="lang/de.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/places.js"></script>
+<script src="js/checks.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
