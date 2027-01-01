@@ -659,6 +659,9 @@ button.tall {
   margin-bottom: -16px;
   border-top: 1px solid var(--line);
 }
+#panel > * {
+  flex: none;
+}
 #panel a {
   color: var(--act);
 }

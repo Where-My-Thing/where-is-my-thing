@@ -6,7 +6,9 @@
 
 Draw your home in 3D, place your racks and furniture, and record where everything is. Search for "drill" and the right compartment lights up.
 
-![Searching for an item lights up its compartment in the 3D plan](docs/find-an-item.png)
+![The seven steps from entering your rooms to finding an item](docs/how-it-works.gif)
+
+**[How to use it, step by step](docs/how-to-use.md)** · **[How it is developed](CONTRIBUTING.md)**
 
 Works on a computer and on a phone, in English, German and Chinese (Simplified). No account, no server and no build step.
 
@@ -21,7 +23,7 @@ Works on a computer and on a phone, in English, German and Chinese (Simplified).
 - **Install as an app:** add it to your phone or desktop. It also opens without a connection.
 - **Google Drive sync (optional):** the same plan on every device, through your own Drive. The owner of the website has to [switch it on](docs/google-drive.md) first.
 
-## Use it
+## Get your own copy
 
 **Your own copy online:** click **Use this template** (or **Fork**), then open **Settings > Pages**, choose **Deploy from a branch**, and select `main` and `/ (root)`. GitHub shows the address of your copy after a minute or two.
 
@@ -34,6 +36,10 @@ Everything you record stays in **your own browser**. Other visitors of the same 
 - Each browser and device has its own separate data. Without Google Drive sync, use **Download backup** and **Restore backup** to move it. Restoring replaces what is on that device.
 - Clearing the browser's site data deletes your inventory, so download a backup regularly.
 - A backup contains your home plan and photos. Do not upload it to a public repository.
+
+## Develop it
+
+There is no build step: change a file, reload the page, and check it. Changes that are merged into `main` go to the website by themselves. [CONTRIBUTING.md](CONTRIBUTING.md) shows the whole flow, from an idea to the website, and how the app works inside.
 
 ## Add a language
 
